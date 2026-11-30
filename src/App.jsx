@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { getIdTokenResult, onAuthStateChanged, signOut } from 'firebase/auth';
-import { get, onValue, push, ref, runTransaction, set, update } from 'firebase/database';
+import { get, onDisconnect, onValue, push, ref, runTransaction, set, update } from 'firebase/database';
 import { auth, database, firebaseConfigured } from './firebase';
 import AuthScreen from './AuthScreen.jsx';
 import AdminPanel from './AdminPanel.jsx';
@@ -423,6 +423,51 @@ function Dashboard({ firebaseUser, onSignOut }) {
     const timer = setInterval(() => setCheckinClock(Date.now()), 1000);
     return () => clearInterval(timer);
   }, []);
+
+  // Presença em tempo real: cada conta autenticada mantém seu próprio registro.
+  useEffect(() => {
+    if (!database || !firebaseUser?.uid) return undefined;
+    const uid = firebaseUser.uid;
+    const presenceRef = ref(database, `presence/${uid}`);
+    let heartbeat = null;
+    let disposed = false;
+    const stopConnection = onValue(ref(database, '.info/connected'), async (snapshot) => {
+      if (snapshot.val() !== true || disposed) {
+        if (heartbeat) { clearInterval(heartbeat); heartbeat = null; }
+        return;
+      }
+      try {
+        const profileSnapshot = await get(ref(database, `profiles/${uid}`));
+        if (disposed) return;
+        const profile = profileSnapshot.val() || {};
+        const email = firebaseUser.email || '';
+        const displayName = profile.displayName || firebaseUser.displayName || email.split('@')[0] || 'Cliente';
+        await onDisconnect(presenceRef).remove();
+        if (disposed) return;
+        await set(presenceRef, {
+          uid,
+          displayName: String(displayName).slice(0, 100),
+          email: String(email).slice(0, 200),
+          connectedAt: Date.now(),
+          lastSeenAt: Date.now()
+        });
+        if (heartbeat) clearInterval(heartbeat);
+        heartbeat = setInterval(() => {
+          update(presenceRef, { lastSeenAt: Date.now() }).catch((error) => console.warn('Falha ao atualizar presença:', error));
+        }, 30000);
+      } catch (error) {
+        console.warn('Não foi possível registrar presença online:', error);
+      }
+    });
+    return () => {
+      disposed = true;
+      stopConnection();
+      if (heartbeat) clearInterval(heartbeat);
+      onDisconnect(presenceRef).cancel().catch(() => {});
+      // A remoção também é tentada ao sair normalmente; onDisconnect cobre quedas inesperadas.
+      set(presenceRef, null).catch(() => {});
+    };
+  }, [firebaseUser.uid]);
 
   // Estado Financeiro e do Usuário
   const [user, setUser] = useState({
