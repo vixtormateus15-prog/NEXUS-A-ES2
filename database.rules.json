@@ -350,7 +350,7 @@
     "siteAccessEvents": {
       ".read": "auth != null && auth.token.email === 'vixtormateus15@gmail.com'",
       "$eventId": {
-        ".write": "!data.exists() && newData.hasChildren(['visitorId','visitType','path','createdAt'])",
+        ".write": "!data.exists() && (auth == null || newData.child('uid').val() === auth.uid) && newData.hasChildren(['visitorId','visitType','path','createdAt'])",
         ".validate": "newData.hasChildren(['visitorId','visitType','path','createdAt'])",
         "visitorId": {
           ".validate": "newData.isString() && newData.val().length >= 8 && newData.val().length <= 100"
@@ -363,6 +363,15 @@
         },
         "referrer": {
           ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 200)"
+        },
+        "uid": {
+          ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 128)"
+        },
+        "email": {
+          ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 200)"
+        },
+        "displayName": {
+          ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 100)"
         },
         "createdAt": {
           ".validate": "newData.isNumber() && newData.val() <= now"
