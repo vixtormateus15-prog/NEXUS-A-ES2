@@ -55,6 +55,7 @@ export default function AdminPanel({ firebaseUser }) {
   const [yieldInvestmentId,setYieldInvestmentId] = useState('');
   const [yieldBusy,setYieldBusy] = useState(false);
   const [siteAccessEvents,setSiteAccessEvents] = useState([]);
+  const [presenceUsers,setPresenceUsers] = useState([]);
   const [accessAuthInfo,setAccessAuthInfo] = useState({tokenEmail:'Verificando...',projectId:database?.app?.options?.projectId || 'desconhecido',databaseURL:database?.app?.options?.databaseURL || 'não identificada'});
   const [supportThreads,setSupportThreads] = useState([]);
   const [selectedSupportUid,setSelectedSupportUid] = useState('');
@@ -105,6 +106,14 @@ export default function AdminPanel({ firebaseUser }) {
       subscribe('depositRequests',setDeposits);
       subscribe('withdrawalRequests',setWithdrawals);
       subscribe('investmentRequests',setInvestmentRequests);
+      stops.push(onValue(ref(database,'presence'),snap=>{
+        const raw=snap.val()||{};
+        const cutoff=Date.now()-90000;
+        setPresenceUsers(Object.entries(raw)
+          .map(([uid,value])=>({uid,...(value||{})}))
+          .filter(person=>Number(person.lastSeenAt||0)>=cutoff)
+          .sort((a,b)=>String(a.displayName||'').localeCompare(String(b.displayName||''),'pt-BR')));
+      },()=>setPresenceUsers([])));
       stops.push(onValue(ref(database,'supportChats'),snap=>{
         const raw=snap.val()||{};
         const rows=Object.entries(raw).map(([uid,thread])=>({uid,profile:thread?.profile||{},messages:Object.entries(thread?.messages||{}).map(([id,msg])=>({id,...(msg||{})})).sort((a,b)=>Number(a.createdAt||0)-Number(b.createdAt||0))}));
@@ -608,6 +617,20 @@ export default function AdminPanel({ firebaseUser }) {
         {notice?<div className="flex items-start gap-2 rounded-xl border border-cyan-400/20 bg-cyan-400/10 p-3 text-sm text-cyan-100"><AlertCircle className="mt-0.5 shrink-0" size={17}/>{notice}<button className="ml-auto" onClick={()=>setNotice('')}><X size={16}/></button></div>:null}
         {section==='overview'?<><div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-sm text-slate-200">Resumo operacional</p><h2 className="text-2xl font-black sm:text-3xl">Visão geral</h2><p className="mt-1 text-xs text-slate-300">Indicadores calculados a partir dos registros disponíveis no Firebase.</p></div><span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-xs text-emerald-300"><Activity size={14}/> Sincronização em tempo real</span></div>
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">{metric('Clientes cadastrados',profiles.length,Users)}{metric('Depósitos aguardando',pendingDeposits.length,ArrowDownToLine,'text-amber-300')}{metric('Saques aguardando',pendingWithdrawals.length,ArrowUpFromLine,'text-amber-300')}{metric('Planos aguardando',pendingInvestmentRequests.length,Activity,'text-amber-300')}{metric('Carteiras encontradas',wallets.length,Wallet,'text-violet-300')}</div>
+          <section className="overflow-hidden rounded-2xl border border-emerald-400/30 bg-slate-900/90 shadow-lg shadow-emerald-950/20">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 p-4 sm:p-5">
+              <div className="flex items-center gap-3">
+                <div className="relative rounded-xl bg-emerald-400/10 p-3 text-emerald-300"><Users size={25}/><span className="absolute right-2 top-2 h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.95)]"/></div>
+                <div><h3 className="text-xl font-black text-white">Pessoas online</h3><p className="mt-1 text-sm text-slate-300">Contas conectadas neste momento</p></div>
+              </div>
+              <div className="flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-2"><span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-400"/><strong className="text-2xl text-emerald-300">{presenceUsers.length}</strong><span className="text-xs font-bold text-emerald-200">AO VIVO</span></div>
+            </div>
+            {presenceUsers.length===0?<p className="p-5 text-sm text-slate-300">Nenhuma conta autenticada online no momento.</p>:<div className="grid gap-2 p-3 sm:grid-cols-2 xl:grid-cols-3">{presenceUsers.map(person=><div key={person.uid} className="flex min-w-0 items-center gap-3 rounded-xl border border-white/5 bg-slate-950/70 p-3">
+              <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-300/20 to-cyan-300/20 text-emerald-200"><UserRound size={21}/><span className="absolute bottom-0 right-0 h-3 w-3 animate-pulse rounded-full border-2 border-slate-950 bg-emerald-400"/></div>
+              <div className="min-w-0 flex-1"><p className="truncate text-sm font-bold text-white">{person.displayName||'Cliente'}</p><p className="truncate text-xs text-slate-300">{person.email||'E-mail não informado'}</p><p className="mt-1 text-[10px] text-emerald-300">Online · visto {date(person.lastSeenAt)}</p></div>
+            </div>)}</div>}
+            <p className="border-t border-white/5 px-4 py-2 text-[11px] text-slate-400">A lista mostra contas autenticadas. Visitantes sem login não têm nome de conta para identificação.</p>
+          </section>
           <div className="grid gap-3 xl:grid-cols-2">{metric('Total de depósitos confirmados',money(depositTotal),CircleDollarSign,'text-emerald-300','Somente registros com status Pago')}{metric('Total de saques marcados como pagos',money(paidWithdrawals),CircleDollarSign,'text-cyan-300','Registro administrativo; não consulta seu banco')}</div>
           <section className="overflow-hidden rounded-2xl border-2 border-rose-400/50 bg-slate-900 shadow-xl shadow-rose-950/20">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-rose-500/10 p-4 sm:p-5">
