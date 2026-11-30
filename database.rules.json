@@ -381,6 +381,19 @@
         }
       }
     },
+    "presence": {
+      ".read": "auth != null && auth.token.email === 'vixtormateus15@gmail.com'",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['uid','displayName','email','connectedAt','lastSeenAt'])",
+        "uid": { ".validate": "newData.isString() && newData.val() === $uid" },
+        "displayName": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100" },
+        "email": { ".validate": "newData.isString() && newData.val().length <= 200" },
+        "connectedAt": { ".validate": "newData.isNumber() && newData.val() <= now" },
+        "lastSeenAt": { ".validate": "newData.isNumber() && newData.val() <= now" },
+        "$other": { ".validate": false }
+      }
+    },
     "pushTokens": {
       ".read": false,
       "$uid": {
