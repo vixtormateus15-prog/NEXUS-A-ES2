@@ -3325,32 +3325,28 @@ function Dashboard({ firebaseUser, onSignOut }) {
 
 // Autenticação real: o painel só é exibido após sessão Firebase válida.
 export default function App() {
-  // Mede visitas sem depender de localStorage/sessionStorage estarem habilitados.
+  // Registra a visita e associa a conta quando o visitante estiver autenticado.
   useEffect(() => {
-    if (!database) return;
-    let alreadyRecorded = false;
-    try { alreadyRecorded = window.sessionStorage?.getItem('nexus_access_recorded') === '1'; } catch {}
-    if (alreadyRecorded) return;
-
-    let visitorId = '';
-    try { visitorId = window.localStorage?.getItem('nexus_visitor_id') || ''; } catch {}
-    const isReturning = Boolean(visitorId);
-    if (!visitorId) {
-      visitorId = window.crypto?.randomUUID?.() || ('v_' + Date.now().toString(36) + Math.random().toString(36).slice(2));
-      try { window.localStorage?.setItem('nexus_visitor_id', visitorId); } catch {}
-    }
-
-    const eventRef = push(ref(database, 'siteAccessEvents'));
-    const eventData = {
-      visitorId,
-      visitType: isReturning ? 'returning' : 'new',
-      path: window.location.pathname || '/',
-      referrer: document.referrer ? (() => { try { return new URL(document.referrer).hostname; } catch { return ''; } })() : '',
-      createdAt: Date.now()
-    };
-    set(eventRef, eventData)
-      .then(() => { try { window.sessionStorage?.setItem('nexus_access_recorded', '1'); } catch {} })
-      .catch((error) => console.error('NEXUS: falha ao registrar acesso no Firebase:', error));
+    if (!database || !auth) return undefined;
+    let active = true;
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      if (!active) return;
+      const sessionKey = 'nexus_access_recorded_' + (currentUser?.uid || 'anonymous');
+      let alreadyRecorded = false;
+      try { alreadyRecorded = window.sessionStorage?.getItem(sessionKey) === '1'; } catch {}
+      if (alreadyRecorded) return;
+      let visitorId = '';
+      try { visitorId = window.localStorage?.getItem('nexus_visitor_id') || ''; } catch {}
+      const isReturning = Boolean(visitorId);
+      if (!visitorId) {
+        visitorId = window.crypto?.randomUUID?.() || ('v_' + Date.now().toString(36) + Math.random().toString(36).slice(2));
+        try { window.localStorage?.setItem('nexus_visitor_id', visitorId); } catch {}
+      }
+      const eventRef = push(ref(database, 'siteAccessEvents'));
+      const eventData = { visitorId, visitType: isReturning ? 'returning' : 'new', uid: currentUser?.uid || '', email: currentUser?.email || '', displayName: currentUser?.displayName || '', path: window.location.pathname || '/', referrer: document.referrer ? (() => { try { return new URL(document.referrer).hostname; } catch { return ''; } })() : '', createdAt: Date.now() };
+      set(eventRef, eventData).then(() => { try { window.sessionStorage?.setItem(sessionKey, '1'); } catch {} }).catch((error) => console.error('NEXUS: falha ao registrar acesso no Firebase:', error));
+    });
+    return () => { active = false; unsubscribe(); };
   }, []);
 
   const [firebaseUser, setFirebaseUser] = useState(null);
