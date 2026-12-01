@@ -3242,7 +3242,7 @@ function Dashboard({ firebaseUser, onSignOut }) {
 
                 <div className="mt-4 space-y-2">
                   <button
-                    onClick={() => window.open('https://t.me/+-mN9ZrabaLo5MDIx', '_blank', 'noopener,noreferrer')}
+                    onClick={() => window.open('https://t.me/SuporteNexus1', '_blank', 'noopener,noreferrer')}
                     className="w-full py-3 rounded-xl bg-gradient-to-r from-sky-100 via-cyan-50 to-blue-100 text-blue-950 border border-cyan-300 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-cyan-950/10 hover:brightness-105 transition"
                   >
                     <span>Entrar no grupo oficial do Telegram</span>
