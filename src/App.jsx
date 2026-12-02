@@ -414,7 +414,7 @@ function Dashboard({ firebaseUser, onSignOut }) {
   const [withdrawalProfileLoaded, setWithdrawalProfileLoaded] = useState(false);
   const [pixProfileBusy, setPixProfileBusy] = useState(false);
   const [checkinClock, setCheckinClock] = useState(Date.now());
-  const [walletData, setWalletData] = useState({ withdrawableBalance: 0, lastCheckinAt: null, checkinCount: 0, signupBonusGranted: false });
+  const [walletData, setWalletData] = useState({ withdrawableBalance: 0, depositBalance: 0, commissionBalance: 0, lastCheckinAt: null, checkinCount: 0, signupBonusGranted: false });
   const checkinDayStart = getBrazilDayStart(checkinClock);
   const checkinDoneToday = Number(walletData.lastCheckinAt || 0) >= checkinDayStart;
   const checkinCountdown = formatCountdown(checkinDayStart + 86400000 - checkinClock);
@@ -757,12 +757,13 @@ function Dashboard({ firebaseUser, onSignOut }) {
     return onValue(walletRef, (snapshot) => {
       const wallet = snapshot.exists()
         ? (snapshot.val() || {})
-        : { withdrawableBalance: 0, lastCheckinAt: null, checkinCount: 0, signupBonusGranted: false };
+        : { withdrawableBalance: 0, depositBalance: 0, commissionBalance: 0, lastCheckinAt: null, checkinCount: 0, signupBonusGranted: false };
       setWalletData(wallet);
       setUser((prev) => ({
         ...prev,
         withdrawableBalance: Number(wallet.withdrawableBalance || 0),
-        depositBalance: Number(wallet.depositBalance || 0)
+        depositBalance: Number(wallet.depositBalance || 0),
+        commissionBalance: Number(wallet.commissionBalance || 0)
       }));
     }, () => {
       showToast('Não foi possível carregar sua carteira de recompensas.', 'error');
