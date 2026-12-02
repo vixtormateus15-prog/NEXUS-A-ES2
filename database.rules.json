@@ -423,6 +423,30 @@
           }
         }
       }
+    },
+    "marbleRaceAI": {
+      "events": {
+        ".read": "auth != null",
+        "$eventId": {
+          ".write": "auth != null && !data.exists()",
+          ".validate": "newData.hasChildren(['color','capturedAt','deviceId','method'])",
+          "color": {
+            ".validate": "newData.isString() && (newData.val() === 'Branco' || newData.val() === 'Amarelo' || newData.val() === 'Azul' || newData.val() === 'Verde' || newData.val() === 'Vermelho' || newData.val() === 'Cinza')"
+          },
+          "capturedAt": {
+            ".validate": "newData.isString() && newData.val().length >= 20 && newData.val().length <= 30"
+          },
+          "deviceId": {
+            ".validate": "newData.isString() && newData.val() === 'android-reader'"
+          },
+          "method": {
+            ".validate": "newData.isString() && newData.val() === 'screen-sample'"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
     }
   }
 }
