@@ -337,6 +337,14 @@
             "createdAt": {
               ".validate": "newData.isNumber() && newData.val() <= now"
             },
+            "readAt": {
+              ".write": "auth != null && auth.uid === $uid && data.parent().child('senderRole').val() === 'admin' && !data.exists()",
+              ".validate": "newData.isNumber() && newData.val() <= now"
+            },
+            "readBy": {
+              ".write": "auth != null && auth.uid === $uid && data.parent().child('senderRole').val() === 'admin' && !data.exists()",
+              ".validate": "newData.isString() && newData.val() === $uid"
+            },
             "$other": {
               ".validate": false
             }
