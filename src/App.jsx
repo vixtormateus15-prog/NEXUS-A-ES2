@@ -3286,50 +3286,57 @@ function Dashboard({ firebaseUser, onSignOut }) {
                 </div>
 
                 {pixModalData.code ? (
-                  <div className="mb-4 w-full rounded-3xl border-2 border-blue-100 bg-white p-4 shadow-lg shadow-blue-900/10">
-                    <div className="relative mx-auto flex min-h-72 w-full max-w-[18rem] items-center justify-center overflow-hidden rounded-2xl bg-white p-2">
-                      <img
-                        src={`https://quickchart.io/qr?text=${encodeURIComponent(pixModalData.code)}&size=320&margin=2`}
-                        alt="QR Code do PIX para pagamento"
-                        className={`mx-auto h-64 w-64 max-w-full object-contain transition-opacity duration-300 ${pixModalData.status === 'paid' ? 'opacity-35' : 'opacity-100'}`}
-                      />
-                      {pixModalData.status === 'paid' && (
-                        <div className="absolute inset-0 flex items-center justify-center bg-emerald-50/85 px-3 text-center backdrop-blur-[3px]">
-                          <div className="w-full max-w-xs rounded-3xl border-2 border-emerald-500 bg-white/95 px-5 py-6 shadow-2xl shadow-emerald-900/25">
-                            <CheckCircle2 className="mx-auto mb-3 h-16 w-16 text-emerald-600" />
-                            <div className="text-2xl font-black leading-tight text-emerald-700 sm:text-3xl">DEPÓSITO APROVADO!</div>
-                            <div className="mt-2 text-sm font-bold text-emerald-800">Valor confirmado: {formatBRL(pixModalData.amount)}</div>
+                  <>
+                    <div className="mb-4 w-full rounded-3xl border-2 border-blue-100 bg-white p-4 shadow-lg shadow-blue-900/10">
+                      <div className="relative mx-auto flex min-h-72 w-full max-w-[18rem] items-center justify-center overflow-hidden rounded-2xl bg-white p-2">
+                        <img
+                          src={`https://quickchart.io/qr?text=${encodeURIComponent(pixModalData.code)}&size=320&margin=2`}
+                          alt="QR Code do PIX para pagamento"
+                          className={`mx-auto h-64 w-64 max-w-full object-contain transition-opacity duration-300 ${pixModalData.status === 'paid' ? 'opacity-35' : 'opacity-100'}`}
+                        />
+                        {pixModalData.status === 'paid' && (
+                          <div className="absolute inset-0 flex items-center justify-center bg-emerald-50/85 px-3 text-center backdrop-blur-[3px]">
+                            <div className="w-full max-w-xs rounded-3xl border-2 border-emerald-500 bg-white/95 px-5 py-6 shadow-2xl shadow-emerald-900/25">
+                              <CheckCircle2 className="mx-auto mb-3 h-16 w-16 text-emerald-600" />
+                              <div className="text-2xl font-black leading-tight text-emerald-700 sm:text-3xl">DEPÓSITO APROVADO!</div>
+                              <div className="mt-2 text-sm font-bold text-emerald-800">Valor confirmado: {formatBRL(pixModalData.amount)}</div>
+                            </div>
                           </div>
-                        </div>
-                      )}
+                        )}
+                      </div>
+                      <p className="mt-3 text-center text-sm font-extrabold text-blue-950">Escaneie o QR Code com o aplicativo do seu banco</p>
                     </div>
-                    <p className="mt-3 text-center text-sm font-extrabold text-blue-950">Escaneie o QR Code com o aplicativo do seu banco</p>
+                    <div className="w-full rounded-xl border border-blue-100 bg-blue-50 p-3 text-center text-xs text-blue-900">
+                      Código PIX disponibilizado. Copie e pague no aplicativo do seu banco.
+                    </div>
+                    <div className="w-full mt-2">
+                      <div className="text-[10px] font-bold text-slate-500 mb-1">Código PIX Copia e Cola</div>
+                      <div className="flex items-center gap-1.5">
+                        <input
+                          type="text"
+                          readOnly
+                          value={pixModalData.code}
+                          className="w-full text-[11px] bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-slate-600 truncate"
+                        />
+                        <button
+                          disabled={!pixModalData.code}
+                          onClick={() => handleCopy(pixModalData.code, 'Código PIX copiado')}
+                          className="px-3 py-2 rounded-lg bg-blue-900 text-white text-xs font-bold shrink-0 disabled:opacity-40"
+                        >
+                          Copiar
+                        </button>
+                      </div>
+                      {pixModalData.status === 'rejected' ? <p className="mt-3 text-xs font-bold text-rose-700">Pedido de depósito recusado. Entre em contato com o suporte.</p> : null}
+                    </div>
+                  </>
+                ) : (
+                  <div className="flex w-full flex-col items-center justify-center rounded-2xl border border-blue-100 bg-white/90 px-5 py-8 text-center shadow-inner">
+                    <div className="mb-4 h-12 w-12 animate-spin rounded-full border-4 border-blue-100 border-t-blue-700" role="status" aria-label="Carregando QR Code" />
+                    <p className="text-sm font-extrabold text-blue-950">Aguarde, o QR Code está sendo gerado...</p>
+                    <p className="mt-1 text-xs text-slate-500">Esta tela será atualizada assim que o código PIX estiver disponível.</p>
+                    {pixModalData.status === 'rejected' ? <p className="mt-3 text-xs font-bold text-rose-700">Pedido de depósito recusado. Entre em contato com o suporte.</p> : null}
                   </div>
-                ) : null}
-                <div className="w-full rounded-xl border border-blue-100 bg-blue-50 p-3 text-center text-xs text-blue-900">
-                  {pixModalData.code
-                    ? 'Código PIX disponibilizado. Copie e pague no aplicativo do seu banco.'
-                    : 'Pedido enviado à administração. O código PIX aparecerá aqui assim que for inserido no painel.'}
-                </div>
-                <div className="w-full mt-2">
-                  <div className="text-[10px] font-bold text-slate-500 mb-1">Código PIX Copia e Cola</div>
-                  <div className="flex items-center gap-1.5">
-                    <input
-                      type="text"
-                      readOnly
-                      value={pixModalData.code || 'Aguardando código PIX...'}
-                      className="w-full text-[11px] bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-slate-600 truncate"
-                    />
-                    <button
-                      disabled={!pixModalData.code}
-                      onClick={() => handleCopy(pixModalData.code, 'Código PIX copiado')}
-                      className="px-3 py-2 rounded-lg bg-blue-900 text-white text-xs font-bold shrink-0 disabled:opacity-40"
-                    >
-                      Copiar
-                    </button>
-                  </div>
-                  {pixModalData.status === 'rejected' ? <p className="mt-3 text-xs font-bold text-rose-700">Pedido de depósito recusado. Entre em contato com o suporte.</p> : null}
-                </div>
+                )}
               </div>
 
               <button
