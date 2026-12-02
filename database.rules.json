@@ -43,6 +43,9 @@
         "depositBalance": {
           ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000"
         },
+        "commissionBalance": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000"
+        },
         "depositCredits": {
           ".validate": "newData.hasChildren()"
         },
