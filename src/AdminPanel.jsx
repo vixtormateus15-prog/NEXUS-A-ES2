@@ -158,11 +158,27 @@ export default function AdminPanel({ firebaseUser }) {
     if(!message||!selectedSupportUid||supportBusy)return;
     setSupportBusy(true);
     try{
+      // Atualiza o token no momento do envio: o token usado ao abrir o painel
+      // pode estar desatualizado e não conter a reivindicação de e-mail atual.
+      const tokenResult=await firebaseUser.getIdTokenResult(true);
+      const tokenEmail=String(tokenResult?.claims?.email||'').toLowerCase();
+      if(tokenEmail!==ADMIN_EMAIL){
+        throw new Error('O token do Firebase não reconhece o administrador autorizado. Saia da conta e entre novamente com '+ADMIN_EMAIL+'.');
+      }
       const messageRef=push(ref(database,'supportChats/'+selectedSupportUid+'/messages'));
       await set(messageRef,{senderUid:firebaseUser.uid,senderRole:'admin',senderName:'Suporte NEXUS',text:message,createdAt:Date.now()});
       setSupportReply('');
-    }catch(error){setNotice('Não foi possível enviar a resposta: '+(error?.message||'erro desconhecido'));}
-    finally{setSupportBusy(false);}
+      setNotice('Resposta enviada com sucesso.');
+    }catch(error){
+      console.error('NEXUS: falha ao responder no suporte:',{
+        code:error?.code||'sem código',
+        message:error?.message||'erro desconhecido',
+        adminEmail:firebaseUser?.email||'não disponível',
+        uid:firebaseUser?.uid||'não disponível',
+        customerUid:selectedSupportUid
+      });
+      setNotice('Não foi possível enviar a resposta: '+(error?.code||'erro')+' — '+(error?.message||'erro desconhecido')+'. Confira se as regras supportChats publicadas no Firebase permitem o envio pelo administrador.');
+    }finally{setSupportBusy(false);}
   };
 
 
