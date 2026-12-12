@@ -142,3 +142,109 @@ button, input, select, textarea { font: inherit; }
   .admin-panel textarea,
   .admin-panel select { font-size: 16px; }
 }
+
+
+/* NEXUS AÇÕES — identidade premium roxo e prata (camada exclusivamente visual) */
+:root {
+  color-scheme: dark;
+  --nexus-bg: #090711;
+  --nexus-surface: #171321;
+  --nexus-surface-soft: #211a2e;
+  --nexus-purple: #8b5cf6;
+  --nexus-purple-light: #c4b5fd;
+  --nexus-silver: #d8d8e2;
+  --nexus-silver-muted: #a6a4b4;
+}
+html, body, #root { background: var(--nexus-bg); }
+body {
+  color: var(--nexus-silver);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(109, 40, 217, .19), transparent 38%),
+    radial-gradient(ellipse at 90% 18%, rgba(192, 192, 210, .09), transparent 32%),
+    var(--nexus-bg);
+}
+button, a { -webkit-tap-highlight-color: transparent; }
+button { transition: filter .2s ease, transform .2s ease, box-shadow .2s ease; }
+button:active { transform: scale(.985); }
+
+/* Superfícies e cartões */
+[class~="bg-white"], [class~="bg-slate-50"], [class~="bg-slate-100"] {
+  background-color: var(--nexus-surface) !important;
+}
+[class~="bg-slate-950"] { background-color: #080610 !important; }
+[class~="bg-slate-900"] { background-color: #120e1c !important; }
+[class~="bg-slate-800"] { background-color: #211a2e !important; }
+[class~="bg-slate-700"] { background-color: #30283d !important; }
+[class~="text-slate-950"], [class~="text-slate-900"], [class~="text-slate-800"] {
+  color: #f1eff7 !important;
+}
+[class~="text-slate-700"], [class~="text-slate-600"] { color: #d0ccda !important; }
+[class~="text-slate-500"], [class~="text-slate-400"] { color: #aaa5b8 !important; }
+[class~="border-slate-100"], [class~="border-slate-200"], [class~="border-slate-300"] {
+  border-color: rgba(208, 199, 226, .16) !important;
+}
+
+/* Azul, índigo e ciano passam a compor a paleta violeta/prata */
+[class~="bg-blue-950"], [class~="bg-indigo-950"] { background-color: #100a1d !important; }
+[class~="bg-blue-900"], [class~="bg-indigo-900"] { background-color: #211333 !important; }
+[class~="bg-blue-800"], [class~="bg-indigo-800"] { background-color: #392052 !important; }
+[class~="bg-blue-700"], [class~="bg-indigo-700"] { background-color: #593486 !important; }
+[class~="bg-blue-600"], [class~="bg-indigo-600"], [class~="bg-cyan-600"] { background-color: #7650ad !important; }
+[class~="bg-blue-50"], [class~="bg-blue-100"], [class~="bg-cyan-50"], [class~="bg-indigo-50"] {
+  background-color: #282035 !important;
+}
+[class~="text-blue-950"], [class~="text-blue-900"], [class~="text-blue-800"],
+[class~="text-blue-700"], [class~="text-indigo-900"], [class~="text-indigo-800"] {
+  color: #d8c8f5 !important;
+}
+[class~="text-blue-600"], [class~="text-indigo-600"], [class~="text-cyan-700"],
+[class~="text-cyan-600"], [class~="text-blue-500"] { color: #c4b5fd !important; }
+[class~="text-cyan-300"], [class~="text-cyan-200"], [class~="text-blue-300"] {
+  color: #ded7ee !important;
+}
+[class~="border-blue-100"], [class~="border-blue-200"], [class~="border-cyan-200"],
+[class~="border-cyan-300"], [class~="border-indigo-200"] {
+  border-color: rgba(196, 181, 253, .32) !important;
+}
+
+/* Gradientes de marca */
+[class~="from-blue-950"], [class~="from-blue-900"], [class~="from-indigo-950"],
+[class~="from-indigo-900"], [class~="from-slate-950"] { --tw-gradient-from: #100a1d var(--tw-gradient-from-position) !important; }
+[class~="via-blue-950"], [class~="via-blue-900"], [class~="via-indigo-900"],
+[class~="via-indigo-800"], [class~="via-slate-900"] { --tw-gradient-via: #392052 var(--tw-gradient-via-position) !important; }
+[class~="to-blue-900"], [class~="to-indigo-900"], [class~="to-indigo-800"],
+[class~="to-cyan-700"], [class~="to-cyan-400"] { --tw-gradient-to: #9a82bd var(--tw-gradient-to-position) !important; }
+[class~="from-blue-600"], [class~="from-indigo-600"] { --tw-gradient-from: #65418e var(--tw-gradient-from-position) !important; }
+[class~="to-blue-600"], [class~="to-indigo-700"] { --tw-gradient-to: #b9adca var(--tw-gradient-to-position) !important; }
+
+/* Componentes próprios */
+.plan-banner {
+  border: 1px solid rgba(210, 198, 230, .22);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, .38), 0 0 24px rgba(139, 92, 246, .12);
+}
+.plan-banner-glow { background-color: rgba(196, 181, 253, .32) !important; }
+.nexus-title {
+  background-image: linear-gradient(100deg, #eeeaf5 0%, #c4b5fd 42%, #aaa7b8 72%, #f4f1f8 100%);
+  text-shadow: 0 0 18px rgba(196, 181, 253, .18);
+}
+.admin-panel {
+  background-color: #0d0915;
+}
+.admin-panel [class~="bg-white"], .admin-panel [class~="bg-slate-50"] {
+  background-color: #171321 !important;
+}
+.admin-panel input, .admin-panel textarea, .admin-panel select {
+  background-color: #211a2e !important;
+  border-color: rgba(196, 181, 253, .28) !important;
+  color: #f1eff7 !important;
+}
+input, textarea, select {
+  accent-color: #a78bfa;
+}
+:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}
