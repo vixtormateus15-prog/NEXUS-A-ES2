@@ -8,19 +8,19 @@ body {
   width: 100%;
   overflow-x: hidden;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: #eef6ff;
+  background: #100c1d;
 }
 button, input, select, textarea { font: inherit; }
 
 .plan-banner {
   isolation: isolate;
   border-radius: 1rem;
-  box-shadow: 0 12px 30px rgba(15, 23, 42, .18);
+  box-shadow: 0 12px 30px rgba(112, 69, 198, .22);
   transition: transform .35s ease, box-shadow .35s ease;
 }
 .plan-banner:hover {
   transform: translateY(-3px);
-  box-shadow: 0 18px 38px rgba(14, 165, 233, .28);
+  box-shadow: 0 18px 38px rgba(112, 69, 198, .34);
 }
 .plan-banner-image {
   z-index: 0;
@@ -71,14 +71,14 @@ button, input, select, textarea { font: inherit; }
 .nexus-title {
   width: fit-content;
   max-width: 100%;
-  color: #0891b2;
-  background: linear-gradient(100deg, #1d4ed8 0%, #06b6d4 24%, #8b5cf6 48%, #0ea5e9 72%, #1d4ed8 100%);
+  color: #c7b2f5;
+  background: linear-gradient(100deg, #a98aef 0%, #e3ddf2 24%, #7045c6 48%, #c7b2f5 72%, #a98aef 100%);
   background-size: 240% 100%;
   background-position: 0% 50%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 18px rgba(6, 182, 212, .12);
+  text-shadow: 0 0 18px rgba(169, 138, 239, .22);
   animation: nexus-title-flow 6s ease-in-out infinite, nexus-title-glow 3.2s ease-in-out infinite alternate;
 }
 @keyframes nexus-title-flow {
@@ -86,8 +86,8 @@ button, input, select, textarea { font: inherit; }
   50% { background-position: 100% 50%; }
 }
 @keyframes nexus-title-glow {
-  from { filter: drop-shadow(0 0 2px rgba(6, 182, 212, .12)); }
-  to { filter: drop-shadow(0 0 8px rgba(59, 130, 246, .38)); }
+  from { filter: drop-shadow(0 0 2px rgba(169, 138, 239, .16)); }
+  to { filter: drop-shadow(0 0 8px rgba(112, 69, 198, .48)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .nexus-title { animation: none; }
@@ -141,4 +141,81 @@ button, input, select, textarea { font: inherit; }
   .admin-panel input,
   .admin-panel textarea,
   .admin-panel select { font-size: 16px; }
+}
+
+
+/* Tema visual NEXUS: roxo premium e prata (somente apresentação). */
+#root .min-h-screen.w-full.bg-slate-100 {
+  color: #f4f1fa;
+  background: #100c1d !important;
+}
+#root .min-h-screen.w-full.bg-slate-100 [class~="bg-white"] {
+  background-color: #21183d !important;
+}
+#root .min-h-screen.w-full.bg-slate-100 [class~="bg-slate-50"],
+#root .min-h-screen.w-full.bg-slate-100 [class~="bg-gray-50"] {
+  background-color: #1b1530 !important;
+}
+#root .min-h-screen.w-full.bg-slate-100 [class~="bg-slate-100"],
+#root .min-h-screen.w-full.bg-slate-100 [class~="bg-gray-100"] {
+  background-color: #171329 !important;
+}
+#root .min-h-screen.w-full.bg-slate-100 [class~="bg-slate-200"],
+#root .min-h-screen.w-full.bg-slate-100 [class~="bg-gray-200"] {
+  background-color: #302747 !important;
+}
+#root .min-h-screen.w-full.bg-slate-100 [class~="text-slate-900"],
+#root .min-h-screen.w-full.bg-slate-100 [class~="text-slate-800"],
+#root .min-h-screen.w-full.bg-slate-100 [class~="text-gray-900"],
+#root .min-h-screen.w-full.bg-slate-100 [class~="text-gray-800"] {
+  color: #f4f1fa !important;
+}
+#root .min-h-screen.w-full.bg-slate-100 [class~="text-slate-700"],
+#root .min-h-screen.w-full.bg-slate-100 [class~="text-slate-600"],
+#root .min-h-screen.w-full.bg-slate-100 [class~="text-gray-700"],
+#root .min-h-screen.w-full.bg-slate-100 [class~="text-gray-600"] {
+  color: #d5cde5 !important;
+}
+#root .min-h-screen.w-full.bg-slate-100 [class~="text-blue-600"],
+#root .min-h-screen.w-full.bg-slate-100 [class~="text-blue-700"],
+#root .min-h-screen.w-full.bg-slate-100 [class~="text-cyan-600"],
+#root .min-h-screen.w-full.bg-slate-100 [class~="text-cyan-700"],
+#root .min-h-screen.w-full.bg-slate-100 [class~="text-indigo-600"],
+#root .min-h-screen.w-full.bg-slate-100 [class~="text-indigo-700"] {
+  color: #b99aef !important;
+}
+#root .min-h-screen.w-full.bg-slate-100 [class~="border-slate-100"],
+#root .min-h-screen.w-full.bg-slate-100 [class~="border-slate-200"],
+#root .min-h-screen.w-full.bg-slate-100 [class~="border-gray-200"] {
+  border-color: #403456 !important;
+}
+#root .min-h-screen.w-full.bg-slate-100 [class~="bg-blue-600"],
+#root .min-h-screen.w-full.bg-slate-100 [class~="bg-blue-700"],
+#root .min-h-screen.w-full.bg-slate-100 [class~="bg-indigo-600"],
+#root .min-h-screen.w-full.bg-slate-100 [class~="bg-indigo-700"],
+#root .min-h-screen.w-full.bg-slate-100 [class~="bg-cyan-600"],
+#root .min-h-screen.w-full.bg-slate-100 [class~="bg-cyan-700"] {
+  background-color: #7045c6 !important;
+}
+#root .min-h-screen.w-full.bg-slate-100 [class~="bg-blue-50"],
+#root .min-h-screen.w-full.bg-slate-100 [class~="bg-indigo-50"],
+#root .min-h-screen.w-full.bg-slate-100 [class~="bg-cyan-50"] {
+  background-color: #2a2042 !important;
+}
+#root .min-h-screen.w-full.bg-slate-100 [class*="from-blue-"],
+#root .min-h-screen.w-full.bg-slate-100 [class*="from-indigo-"],
+#root .min-h-screen.w-full.bg-slate-100 [class*="to-blue-"],
+#root .min-h-screen.w-full.bg-slate-100 [class*="to-indigo-"] {
+  --tw-gradient-from: #35245a var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(53 36 90 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+#root .min-h-screen.w-full.bg-slate-100 button,
+#root .min-h-screen.w-full.bg-slate-100 a {
+  -webkit-tap-highlight-color: transparent;
+}
+#root .min-h-screen.w-full.bg-slate-100 button:focus-visible,
+#root .min-h-screen.w-full.bg-slate-100 a:focus-visible {
+  outline: 2px solid #c7b2f5;
+  outline-offset: 2px;
 }
